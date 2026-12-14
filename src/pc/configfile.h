@@ -167,6 +167,9 @@ extern bool         configDisablePopups;
 extern char         configLanguage[MAX_CONFIG_STRING];
 extern bool         configForce4By3;
 extern bool         configDynosLocalPlayerModelOnly;
+extern bool         configRamSaver;
+extern bool         configFakeRtx;
+
 extern unsigned int configPvpType;
 // CoopNet settings
 extern char         configCoopNetIp[MAX_CONFIG_STRING];
