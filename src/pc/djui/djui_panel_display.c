@@ -73,6 +73,7 @@ void djui_panel_display_create(struct DjuiBase* caller) {
         djui_checkbox_create(body, DLANG(DISPLAY, FORCE_4BY3), &configForce4By3, djui_panel_display_apply);
         djui_checkbox_create(body, DLANG(DISPLAY, SHOW_FPS), &configShowFPS, NULL);
         djui_checkbox_create(body, DLANG(DISPLAY, VSYNC), &configWindow.vsync, djui_panel_display_apply);
+        djui_checkbox_create(body, "Ahorro de RAM / 60 FPS", &configRamSaver, NULL);
 
         if (GAPI_MAX > 1) {
             char* gfxBackendChoices[2] = {
