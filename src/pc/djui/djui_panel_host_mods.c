@@ -116,7 +116,7 @@ static void djui_mod_checkbox_on_value_change(UNUSED struct DjuiBase* base) {
         if (index >= gLocalMods.entryCount) { break; }
         struct Mod* mod = gLocalMods.entries[index];
 
-        djui_base_set_enabled(node->base, mod->selectable);
+        djui_base_set_enabled(node->base, true);
 
         // iterate
         node = node->next;
@@ -175,7 +175,7 @@ void djui_panel_host_mods_add_mods(struct DjuiBase* layoutBase) {
         }
         struct DjuiCheckbox* checkbox = djui_checkbox_create(layoutBase, mod->name, &mod->enabled, djui_mod_checkbox_on_value_change);
         checkbox->base.tag = i;
-        djui_base_set_enabled(&checkbox->base, mod->selectable);
+        djui_base_set_enabled(&checkbox->base, true);
         djui_interactable_hook_hover(&checkbox->base, djui_mod_checkbox_on_hover, djui_mod_checkbox_on_hover_end);
         foundAny = true;
     }
