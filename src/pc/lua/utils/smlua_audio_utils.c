@@ -183,7 +183,7 @@ u8 smlua_audio_utils_allocate_sequence(void) {
 
 // Optimization: disable spatialization for everything as it's not used
 #define MA_SOUND_STREAM_FLAGS (MA_SOUND_FLAG_NO_SPATIALIZATION | MA_SOUND_FLAG_STREAM)
-#define MA_SOUND_SAMPLE_FLAGS (MA_SOUND_FLAG_NO_SPATIALIZATION | MA_SOUND_FLAG_NO_PITCH | MA_SOUND_FLAG_DECODE) // No pitch, pre-decode audio samples
+#define MA_SOUND_SAMPLE_FLAGS (MA_SOUND_FLAG_NO_SPATIALIZATION | MA_SOUND_FLAG_NO_PITCH | MA_SOUND_FLAG_STREAM) // No pitch, pre-decode audio samples
 
 static ma_engine sModAudioEngine;
 static struct DynamicPool *sModAudioPool;
