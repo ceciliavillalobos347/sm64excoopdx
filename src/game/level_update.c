@@ -40,6 +40,8 @@
 
 #include "pc/pc_main.h"
 #include "pc/cliopts.h"
+#include "pc/lua/utils/smlua_lighting_engine_utils.h"
+
 #include "pc/configfile.h"
 #include "pc/network/network.h"
 #include "pc/djui/djui.h"
@@ -1918,6 +1920,14 @@ s32 lvl_init_or_update(s16 initOrUpdate, UNUSED s32 unused) {
             break;
         case 1:
             result = update_level();
+          if (configFakeRtx && gMarioState != NULL) {
+    le_set_ambient_color(175, 170, 185);
+    f32 pulse = 280.0f + sinf((f32)gGlobalTimer * 0.1f) * 25.0f;
+    le_add_light(gMarioState->pos[0], gMarioState->pos[1] + 90.0f, gMarioState->pos[2], 255, 240, 210, pulse, 1.35f);
+} else {
+    le_set_ambient_color(255, 255, 255);
+}
+
             break;
     }
 
