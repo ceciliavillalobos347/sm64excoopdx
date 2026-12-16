@@ -13,6 +13,8 @@
 #include "shadow.h"
 #include "sm64.h"
 #include "game/hardcoded.h"
+#include "pc/configfile.h"
+#include "game/game_init.h"
 
 // Avoid Z-fighting
 #define find_floor_height_and_data 0.4 + find_floor_height_and_data
@@ -940,7 +942,17 @@ Gfx *create_shadow_below_xyz(f32 xPos, f32 yPos, f32 zPos, s16 shadowScale, u8 s
             gMarioOnIceOrCarpet = 1;
         }
         sSurfaceTypeBelowShadow = pfloor->type;
+    
+    if (configFakeRtx) {
+    f32 wave = sinf((f32)gGlobalTimer * 0.05f) * 3.0f;
+    xPos -= 18.0f + wave;
+    zPos += 14.0f - (wave * 0.5f);
+    shadowScale = (s16)(shadowScale * 1.35f);
+    if (shadowSolidity < 215) {
+        shadowSolidity = 215;
     }
+}
+
     switch (shadowType) {
         case SHADOW_CIRCLE_9_VERTS:
             displayList = create_shadow_circle_9_verts(xPos, yPos, zPos, shadowScale, shadowSolidity);
