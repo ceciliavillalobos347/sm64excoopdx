@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "pc/network/network.h"
 #include "pc/utils/misc.h"
 #include "sounds.h"
@@ -68,6 +69,39 @@ void djui_chat_message_create_from(u8 globalIndex, const char* message) {
     play_sound((globalIndex == gNetworkPlayerLocal->globalIndex) ? SOUND_MENU_MESSAGE_DISAPPEAR : SOUND_MENU_MESSAGE_APPEAR, gGlobalSoundSource);
     djui_chat_message_create(chatMsg);
 }
+static void djui_chat_format_emojis(const char* src, char* dst, size_t dstSize) {
+    const char* keys[] = {
+        ":star:", ":heart:", ":fire:", ":crown:", ":coin:",
+        ":music:", ":happy:", ":sad:", ":lol:", ":gg:", ":skull:"
+    };
+    const char* vals[] = {
+        "\\#ffd700\\★\\#dcdcdc\\", "\\#ff3b5c\\♥\\#dcdcdc\\", "\\#ff7b00\\[FUEGO]\\#dcdcdc\\",
+        "\\#ffd700\\[REY]\\#dcdcdc\\", "\\#ffea00\\●\\#dcdcdc\\", "\\#55ffff\\♪\\#dcdcdc\\",
+        "\\#ffff55\\^_^\\#dcdcdc\\", "\\#66aaff\\T_T\\#dcdcdc\\", "\\#55ff55\\XD\\#dcdcdc\\",
+        "\\#00ffcc\\[GG]\\#dcdcdc\\", "\\#aaaaaa\\[X_X]\\#dcdcdc\\"
+    };
+    size_t out = 0;
+    for (size_t i = 0; src[i] != '\0' && out + 32 < dstSize; ) {
+        bool matched = false;
+        for (size_t k = 0; k < 11; k++) {
+            size_t len = strlen(keys[k]);
+            if (strncmp(&src[i], keys[k], len) == 0) {
+                size_t vlen = strlen(vals[k]);
+                if (out + vlen < dstSize - 1) {
+                    memcpy(&dst[out], vals[k], vlen);
+                    out += vlen;
+                    i += len;
+                    matched = true;
+                    break;
+                }
+            }
+        }
+        if (!matched) {
+            dst[out++] = src[i++];
+        }
+    }
+    dst[out] = '\0';
+}
 
 void djui_chat_message_create(const char* message) {
     if (gDjuiChatBox == NULL || gDjuiChatBox->chatFlow == NULL) { return; }
@@ -82,7 +116,9 @@ void djui_chat_message_create(const char* message) {
 
     f32 maxTextWidth = gDjuiChatBox->base.width.value - gDjuiChatBox->base.padding.left.value - gDjuiChatBox->base.padding.right.value - base->padding.left.value - base->padding.right.value;
 
-    struct DjuiText* chatText = djui_text_create(base, message);
+        char formattedMsg[MAX_CHAT_PACKET_LENGTH * 2];
+    djui_chat_format_emojis(message, formattedMsg, sizeof(formattedMsg));
+    struct DjuiText* chatText = djui_text_create(base, formattedMsg);
     struct DjuiBase* ctBase = &chatText->base;
     djui_base_set_size_type(ctBase, DJUI_SVT_ABSOLUTE, DJUI_SVT_RELATIVE);
     djui_base_set_size(ctBase, maxTextWidth, 1.0f);
