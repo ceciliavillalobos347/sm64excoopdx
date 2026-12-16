@@ -772,10 +772,33 @@ static void gfx_opengl_select_texture(int tile, GLuint texture_id) {
 }
 
 static void gfx_opengl_upload_texture(const uint8_t *rgba32_buf, int width, int height) {
+    if (configRamSaver && width > 256 && height > 256 && (width % 2 == 0) && (height % 2 == 0)) {
+        int new_w = width / 2;
+        int new_h = height / 2;
+        uint8_t *scaled = (uint8_t *)malloc(new_w * new_h * 4);
+        if (scaled != NULL) {
+            for (int y = 0; y < new_h; y++) {
+                for (int x = 0; x < new_w; x++) {
+                    int src_idx = ((y * 2) * width + (x * 2)) * 4;
+                    int dst_idx = (y * new_w + x) * 4;
+                    scaled[dst_idx + 0] = rgba32_buf[src_idx + 0];
+                    scaled[dst_idx + 1] = rgba32_buf[src_idx + 1];
+                    scaled[dst_idx + 2] = rgba32_buf[src_idx + 2];
+                    scaled[dst_idx + 3] = rgba32_buf[src_idx + 3];
+                }
+            }
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, new_w, new_h, 0, GL_RGBA, GL_UNSIGNED_BYTE, scaled);
+            opengl_tex[opengl_curtex]->size[0] = new_w;
+            opengl_tex[opengl_curtex]->size[1] = new_h;
+            free(scaled);
+            return;
+        }
+    }
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, rgba32_buf);
     opengl_tex[opengl_curtex]->size[0] = width;
     opengl_tex[opengl_curtex]->size[1] = height;
 }
+
 
 static uint32_t gfx_cm_to_opengl(uint32_t val) {
     if (val & G_TX_CLAMP) {
