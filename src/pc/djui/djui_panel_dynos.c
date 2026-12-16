@@ -91,6 +91,7 @@ void djui_panel_dynos_create(struct DjuiBase* caller) {
         djui_base_set_size_type(&space->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
         djui_base_set_size(&space->base, 0, dynos_pack_get_count() <= 8 ? 16 : 0);
         djui_base_set_color(&space->base, 0, 0, 0, 0);
+djui_checkbox_create(body, "Ray Tracing (RTX)", &configFakeRtx, NULL);
 
         djui_checkbox_create(body, DLANG(DYNOS, LOCAL_PLAYER_MODEL_ONLY), &configDynosLocalPlayerModelOnly, djui_panel_dynos_local_player_model_only);
         if (gNetworkType == NT_NONE) {
