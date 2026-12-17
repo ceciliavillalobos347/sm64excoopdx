@@ -459,6 +459,10 @@ void init_mario_after_warp(void) {
 
         init_mario();
         set_mario_initial_action(gMarioState, marioSpawnType, sWarpDest.arg);
+    struct GraphNode* customGeo = custom_characters_get_active_geo();
+    if (customGeo != NULL && gMarioObject != NULL) {
+        gMarioObject->header.gfx.sharedChild = customGeo;
+    }
 
         // remove offset from local mario during warps
         if (sWarpDest.type == WARP_TYPE_SAME_AREA && marioSpawnType != MARIO_SPAWN_DOOR_WARP) {
