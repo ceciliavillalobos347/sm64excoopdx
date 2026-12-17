@@ -22,6 +22,7 @@
 #include "pc/network/network.h"
 #include "pc/utils/misc.h"
 #include "pc/lua/smlua.h"
+#include "game/custom_characters.h"
 #include "pc/lua/utils/smlua_obj_utils.h"
 #include "data/dynos_mgr_builtin_externs.h"
 
@@ -335,6 +336,9 @@ void render_hud_icon(Vtx *vtx, const Texture *texture, u32 fmt, u32 siz, s32 tex
  * Renders the amount of lives Mario has.
  */
 void render_hud_mario_lives(void) {
+        const u8* customLifeIcon = custom_characters_get_active_life_icon();
+    const Texture* lifeIconTex = (customLifeIcon != NULL) ? (const Texture*)customLifeIcon : gMarioState->character->hudHeadTexture.texture;
+    render_hud_icon(NULL, lifeIconTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, GFX_DIMENSIONS_RECT_FROM_LEFT_EDGE(22), HUD_TOP_Y + 16, 16, 16, 0, 0, 16, 16);
     gDPSetEnvColor(gDisplayListHead++, 0xFF, 0xFF, 0xFF, 0xFF);
     render_hud_icon(NULL, gMarioState->character->hudHeadTexture.texture, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, GFX_DIMENSIONS_RECT_FROM_LEFT_EDGE(22), HUD_TOP_Y + 16, 16, 16, 0, 0, 16, 16);
     print_text(GFX_DIMENSIONS_RECT_FROM_LEFT_EDGE(38), HUD_TOP_Y, "*"); // 'X' glyph
