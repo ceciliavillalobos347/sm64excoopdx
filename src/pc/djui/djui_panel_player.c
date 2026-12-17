@@ -8,6 +8,7 @@
 #include "pc/network/network_player.h"
 #include "pc/platform.h"
 #include "game/level_update.h"
+#include "game/custom_characters.h"
 #include "game/area.h"
 
 static unsigned int sPalettePresetIndex = 0;
