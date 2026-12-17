@@ -1,3 +1,4 @@
+#include "lan_discovery.h"
 #include "socket/socket.h"
 #include "coopnet/coopnet.h"
 #include <stdio.h>
