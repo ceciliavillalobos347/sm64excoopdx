@@ -412,6 +412,21 @@ static void djui_panel_player_name_active_palette(struct DjuiBase* caller) {
             gDjuiPaletteToggle = text;
         }
     }
+static void djui_panel_player_value_changed(UNUSED struct DjuiBase* caller) {
+    djui_panel_player_edit_palette_update_palette_display();
+
+    custom_characters_apply(gSelectedCustomCharacterIndex);
+
+    if (gNetworkPlayers[0].overrideModelIndex == gNetworkPlayers[0].modelIndex) {
+        gNetworkPlayers[0].overrideModelIndex = configPlayerModel;
+    }
+    gNetworkPlayers[0].modelIndex = configPlayerModel;
+    network_player_update_model(0);
+
+    if (gNetworkType != NT_NONE) {
+        network_send_player_settings();
+    }
+}
 
     djui_panel_add(caller, panel, NULL);
 }
@@ -515,7 +530,20 @@ void djui_panel_player_create(struct DjuiBase* caller) {
             djui_base_set_size_type(&text1->base, DJUI_SVT_RELATIVE, DJUI_SVT_ABSOLUTE);
             djui_base_set_color(&text1->base, 220, 220, 220, 255);
             djui_base_set_size(&text1->base, 0.585f, 64);
-            djui_base_set_alignment(&text1->base, DJUI_HALIGN_LEFT, DJUI_VALIGN_TOP);
+               if (gCustomCharacterCount == 0) {
+        custom_characters_init();
+    }
+    char* characterChoices[MAX_CUSTOM_CHARACTERS] = { 0 };
+    for (int i = 0; i < gCustomCharacterCount; i++) {
+        if (gCustomCharacterList[i].isVanillaBase) {
+            characterChoices[i] = gCharacters[i].name;
+        } else {
+            characterChoices[i] = gCustomCharacterList[i].folderName;
+        }
+    }
+    djui_selectionbox_create(body, DLANG(PLAYER, MODEL), characterChoices, gCustomCharacterCount, (unsigned int*)&gSelectedCustomCharacterIndex, djui_panel_player_value_changed);
+
+          djui_base_set_alignment(&text1->base, DJUI_HALIGN_LEFT, DJUI_VALIGN_TOP);
             djui_text_set_drop_shadow(text1, 64, 64, 64, 100);
 
             struct DjuiInputbox* inputbox1 = djui_inputbox_create(&rect1->base, MAX_CONFIG_STRING);
