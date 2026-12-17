@@ -1147,6 +1147,18 @@ bool DynOS_Bin_Compress(const SysPath &aFilename);
 BinFile *DynOS_Bin_Decompress(const SysPath &aFilename);
 
 void DynOS_Add_Scroll_Target(u32 index, const char *name, u32 offset, u32 size);
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct GraphNode* dynos_model_load_geo_from_file(const char* filePath);
+void dynos_sound_load_folder(const char* folderPath);
+void dynos_sound_reset_folder(void);
+u8* dynos_texture_load_png(const char* pngPath);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
 #endif
