@@ -132,6 +132,12 @@ ALIGNED8 const u8 texture_touch_console[] = {
 ALIGNED8 const u8 texture_touch_console_pressed[] = {
 #include "textures/touchcontrols/touch_button_console_pressed.rgba16.inc.c"
 };
+ALIGNED8 const u8 texture_touch_voice_off[] = {
+#include "textures/touchcontrols/touch_button_voice_off.rgba16.inc.c"
+};
+ALIGNED8 const u8 texture_touch_voice_on[] = {
+#include "textures/touchcontrols/touch_button_voice_on.rgba16.inc.c"
+};
 
 const Texture *const touch_textures[TOUCH_TEXTURE_COUNT] = {
     texture_touch_joystick,
@@ -174,5 +180,7 @@ const Texture *const touch_textures[TOUCH_TEXTURE_COUNT] = {
     texture_touch_playerlist_pressed,
     texture_touch_console,
     texture_touch_console_pressed,
+    texture_touch_voice_off,
+    texture_touch_voice_on,
 }; 
 #endif
