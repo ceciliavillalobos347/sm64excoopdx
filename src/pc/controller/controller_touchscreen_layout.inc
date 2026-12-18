@@ -19,3 +19,4 @@
 [TOUCH_DLEFT] =      {.x = 140, .y = 60 , .size = 1, .anchor = CONTROL_ELEMENT_RIGHT , .r = 255, .b = 255, .g = 255, .a = 255},
 [TOUCH_DRIGHT] =     {.x = 100, .y = 60 , .size = 1, .anchor = CONTROL_ELEMENT_RIGHT , .r = 255, .b = 255, .g = 255, .a = 255},
 [TOUCH_CONSOLE] =    {.x = 60 , .y = 720, .size = 1, .anchor = CONTROL_ELEMENT_LEFT, .hidden = true, .r = 255, .b = 255, .g = 255, .a = 255},
+[TOUCH_VOICE_CHAT] = {.x = 50 , .y = 60 , .size = 1, .anchor = CONTROL_ELEMENT_RIGHT, .r = 255, .b = 255, .g = 255, .a = 255},
