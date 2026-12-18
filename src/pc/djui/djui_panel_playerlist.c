@@ -9,6 +9,7 @@
 #include "pc/configfile.h"
 #include "pc/network/network.h"
 #include "pc/utils/misc.h"
+#include "pc/network/voice_chat.h"
 
 extern ALIGNED8 const u8 texture_hud_char_mario_head[];
 
@@ -29,6 +30,27 @@ static struct DjuiText* djuiTextNames[MAX_PLAYERS] = { 0 };
 static struct DjuiText* djuiTextDescriptions[MAX_PLAYERS] = { 0 };
 static struct DjuiText* djuiTextLocations[MAX_PLAYERS] = { 0 };
 static struct DjuiText* djuiTextAct[MAX_PLAYERS] = { 0 };
+static struct DjuiButton* djuiMuteVoiceBtns[MAX_PLAYERS] = { 0 };
+static struct DjuiButton* djuiMuteSfxBtns[MAX_PLAYERS] = { 0 };
+static u8 sRowPlayerIndex[MAX_PLAYERS] = { 0 };
+
+static void playerlist_on_mute_voice_click(struct DjuiBase* caller) {
+    u8 rowIdx = (u8)caller->tag;
+    u8 pIdx = sRowPlayerIndex[rowIdx];
+    if (pIdx == 0) {
+        voice_chat_toggle_mic_mute();
+    } else {
+        voice_chat_toggle_player_voice_mute(pIdx);
+    }
+}
+
+static void playerlist_on_mute_sfx_click(struct DjuiBase* caller) {
+    u8 rowIdx = (u8)caller->tag;
+    u8 pIdx = sRowPlayerIndex[rowIdx];
+    if (pIdx > 0) {
+        voice_chat_toggle_player_sfx_mute(pIdx);
+    }
+}
 
 const u8 sPlayerListSize = 16;
 u8 sPageIndex = 0;
@@ -82,6 +104,16 @@ static void playerlist_update_row(u8 i, struct NetworkPlayer *np) {
     );
     djui_text_set_text(djuiTextAct[i], sActNum);
     djui_base_set_size(&djuiTextAct[i]->base, configShowPing ? 65 : 100, 32.0f);
+        sRowPlayerIndex[i] = np->localIndex;
+    if (djuiMuteVoiceBtns[i] != NULL) {
+        bool vMuted = (np->localIndex == 0) ? gVoiceMicMuted : gPlayerVoiceMuted[np->localIndex];
+        djui_text_set_text(djuiMuteVoiceBtns[i]->text, vMuted ? "Voz:OFF" : "Voz:ON");
+    }
+    if (djuiMuteSfxBtns[i] != NULL) {
+        djui_base_set_visible(&djuiMuteSfxBtns[i]->base, np->localIndex != 0);
+        djui_text_set_text(djuiMuteSfxBtns[i]->text, gPlayerSfxMuted[np->localIndex] ? "SFX:OFF" : "SFX:ON");
+    }
+
 }
 
 void djui_panel_playerlist_on_render_pre(UNUSED struct DjuiBase* base, UNUSED bool* skipRender) {
