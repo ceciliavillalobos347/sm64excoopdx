@@ -8,6 +8,7 @@
 */
 
 #ifdef TOUCH_CONTROLS
+#include "pc/network/voice_chat.h"
 #include <ultra64.h>
 #include <PR/ultratypes.h>
 #include <PR/gbi.h>
@@ -81,6 +82,7 @@ static struct ControlElement controlElements[TOUCH_COUNT] = {
     [TOUCH_DLEFT] =      {.type = Button, .buttonTexture = { .buttonUp = TEXTURE_TOUCH_DPAD_LEFT,  .buttonDown = TEXTURE_TOUCH_DPAD_LEFT_PRESSED },  .buttonID = L_JPAD},
     [TOUCH_DRIGHT] =     {.type = Button, .buttonTexture = { .buttonUp = TEXTURE_TOUCH_DPAD_RIGHT, .buttonDown = TEXTURE_TOUCH_DPAD_RIGHT_PRESSED }, .buttonID = R_JPAD},
     [TOUCH_CONSOLE] =    {.type = Button, .buttonTexture = { .buttonUp = TEXTURE_TOUCH_CONSOLE,    .buttonDown = TEXTURE_TOUCH_CONSOLE_PRESSED },    .buttonID = CONSOLE_BUTTON},
+    [TOUCH_VOICE_CHAT] = {.type = Button, .buttonTexture = {.buttonUp = TEXTURE_TOUCH_VOICE_OFF, .buttonDown = TEXTURE_TOUCH_VOICE_ON }, .buttonID = VOICE_CHAT_BUTTON},
 };
 
 static u32 controlElementsLength = sizeof(controlElements)/sizeof(struct ControlElement);
