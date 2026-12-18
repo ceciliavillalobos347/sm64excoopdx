@@ -8,6 +8,8 @@
 #include "pc/controller/controller_sdl.h"
 #include "pc/pc_main.h"
 #include "pc/update_checker.h"
+#include "djui_panel_mod_store.h"
+#include "pc/network/account_system.h"
 
 extern ALIGNED8 u8 texture_coopdx_logo[];
 
@@ -25,6 +27,8 @@ static void djui_panel_main_quit(struct DjuiBase* caller) {
 }
 
 void djui_panel_main_create(struct DjuiBase* caller) {
+        account_system_init();
+    account_system_sync_with_discord_bot();
     struct DjuiThreePanel* panel = djui_panel_menu_create(configExCoopTheme ? "\\#ff0800\\SM\\#1be700\\64\\#00b3ff\\EX\n\\#ffef00\\COOP" : "", false);
     {
         struct DjuiBase* body = djui_three_panel_get_body(panel);
@@ -44,7 +48,8 @@ void djui_panel_main_create(struct DjuiBase* caller) {
             struct DjuiButton* button1 = djui_button_create(body, DLANG(MAIN, HOST), DJUI_BUTTON_STYLE_NORMAL, djui_panel_host_create);
             if (!configExCoopTheme) { djui_base_set_location(&button1->base, 0, -30); }
             djui_cursor_input_controlled_center(&button1->base);
-
+            struct DjuiButton* buttonMods = djui_button_create(body, "Tienda de Mods", DJUI_BUTTON_STYLE_NORMAL, djui_panel_mod_store_create);
+            if (!configExCoopTheme) { djui_base_set_location(&buttonMods->base, 0, -30); }
             struct DjuiButton* button2 = djui_button_create(body, DLANG(MAIN, JOIN), DJUI_BUTTON_STYLE_NORMAL, djui_panel_join_create);
             if (!configExCoopTheme) { djui_base_set_location(&button2->base, 0, -30); }
             struct DjuiButton* button3 = djui_button_create(body, DLANG(MAIN, OPTIONS), DJUI_BUTTON_STYLE_NORMAL, djui_panel_options_create);
@@ -68,6 +73,17 @@ void djui_panel_main_create(struct DjuiBase* caller) {
                 #else
                     get_version()
                 #endif
+                char idBanner[96];
+    snprintf(idBanner, sizeof(idBanner), "Cuenta: %s %s", gLocalAccountId, gLocalIsAdmin ? "[ADMIN]" : "");
+    struct DjuiText* idText = djui_text_create(&panel->base, idBanner);
+    djui_base_set_size_type(&idText->base, DJUI_SVT_RELATIVE, DJUI_SVT_ABSOLUTE);
+    djui_base_set_size(&idText->base, 1.0f, 1.0f);
+    djui_base_set_color(&idText->base, 255, 220, 90, 255);
+    djui_text_set_alignment(idText, DJUI_HALIGN_LEFT, DJUI_HALIGN_BOTTOM);
+
+    if (account_system_is_banned(gLocalNumericId)) {
+        djui_panel_ban_screen_create(&panel->base);
+    }
             );
             djui_base_set_size_type(&version->base, DJUI_SVT_RELATIVE, DJUI_SVT_ABSOLUTE);
             djui_base_set_size(&version->base, 1.0f, 1.0f);
