@@ -7,6 +7,7 @@
 
 #define CHAT_BUTTON 0x001C
 #define PLAYERLIST_BUTTON 0x000F
+#define VOICE_CHAT_BUTTON 0x002F
 #define CONSOLE_BUTTON 0x0005
 
 #define SCANCODE_BACK 0
@@ -51,6 +52,7 @@ enum ConfigControlElementIndex {
     TOUCH_CLEFT,
     TOUCH_CRIGHT,
     TOUCH_CHAT,
+    TOUCH_VOICE_CHAT,
     TOUCH_PLAYERLIST,
     TOUCH_DUP,
     TOUCH_DDOWN,
