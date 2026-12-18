@@ -1,3 +1,5 @@
+#include <ctype.h>
+#include "pc/network/lan_discovery.h"
 #include <stdio.h>
 #include "djui.h"
 #include "djui_panel.h"
@@ -28,31 +30,33 @@ static void djui_panel_host_network_system_change(UNUSED struct DjuiBase* base) 
 #endif
 
 static bool djui_panel_host_port_valid(void) {
-    char* buffer = sInputboxPort->buffer;
-    int port = 0;
-    while (*buffer != '\0') {
-        if (*buffer < '0' || *buffer > '9') { return false; }
-        port *= 10;
-        port += (*buffer - '0');
-        buffer++;
-    }
-#if __linux__
-    return port >= 1024 && port <= 65535;
-#else
-    return port <= 65535;
-#endif
+    return (strlen(sInputboxPort->buffer) == ROOM_PASS_LEN);
 }
 
 static void djui_panel_host_port_text_change(struct DjuiBase* caller) {
-    struct DjuiInputbox* sInputboxPort = (struct DjuiInputbox*)caller;
-    struct DjuiTheme* theme = gDjuiThemes[configDjuiTheme];
-    struct DjuiColor* textColor = &theme->interactables.textColor;
+    struct DjuiInputbox* inputbox = (struct DjuiInputbox*)caller;
+    char clean[ROOM_PASS_LEN + 1] = { 0 };
+    int j = 0;
+    for (int i = 0; inputbox->buffer[i] != '\0' && j < ROOM_PASS_LEN; i++) {
+        char c = (char)toupper((unsigned char)inputbox->buffer[i]);
+        if (isalnum((unsigned char)c)) {
+            clean[j++] = c;
+        }
+    }
+    clean[j] = '\0';
+
+    if (strcmp(inputbox->buffer, clean) != 0) {
+        djui_inputbox_set_text(inputbox, clean);
+    }
+
     if (djui_panel_host_port_valid()) {
-        djui_inputbox_set_text_color(sInputboxPort, textColor->r, textColor->g, textColor->b, textColor->a);
+        djui_inputbox_set_text_color(inputbox, 0, 0, 0, 255);
+        lan_discovery_set_password(clean);
     } else {
-        djui_inputbox_set_text_color(sInputboxPort, 255, 0, 0, 255);
+        djui_inputbox_set_text_color(inputbox, 255, 0, 0, 255);
     }
 }
+
 
 #ifdef COOPNET
 static void djui_panel_host_password_text_change(UNUSED struct DjuiBase* caller) {
