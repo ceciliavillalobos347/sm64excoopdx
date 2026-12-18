@@ -149,6 +149,17 @@ void djui_panel_playerlist_create(UNUSED struct DjuiBase* caller) {
     if (gDjuiPlayerList != NULL) {
         djui_base_destroy(&gDjuiPlayerList->base);
         gDjuiPlayerList = NULL;
+                struct DjuiButton* btnVoice = djui_button_create(&row->base, "Voz:ON", DJUI_BUTTON_STYLE_NORMAL, playerlist_on_mute_voice_click);
+        djui_base_set_size_type(&btnVoice->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
+        djui_base_set_size(&btnVoice->base, 78, 30);
+        btnVoice->base.tag = i;
+        djuiMuteVoiceBtns[i] = btnVoice;
+
+        struct DjuiButton* btnSfx = djui_button_create(&row->base, "SFX:ON", DJUI_BUTTON_STYLE_NORMAL, playerlist_on_mute_sfx_click);
+        djui_base_set_size_type(&btnSfx->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
+        djui_base_set_size(&btnSfx->base, 78, 30);
+        btnSfx->base.tag = i;
+        djuiMuteSfxBtns[i] = btnSfx;
     }
 
     struct DjuiThreePanel* panel = djui_panel_menu_create(DLANG(PLAYER_LIST, PLAYERS), false);
