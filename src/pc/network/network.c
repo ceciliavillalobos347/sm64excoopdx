@@ -562,6 +562,7 @@ void network_update_coopnet(void) {
 #endif
 
 void network_update(void) {
+lan_discovery_update();
     if (gNetworkStartupTimer > 0) {
         gNetworkStartupTimer--;
     }
