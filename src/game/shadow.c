@@ -983,10 +983,10 @@ Gfx *create_shadow_below_xyz(f32 xPos, f32 yPos, f32 zPos, s16 shadowScale, u8 s
             displayList = create_shadow_player(xPos, yPos, zPos, shadowScale, shadowSolidity,
                                                /* playerIndex */ 0);
             break;
-        default:
-            displayList = create_shadow_hardcoded_rectangle(xPos, yPos, zPos, shadowScale,
-                                                            shadowSolidity, shadowType);
+         default:
+            displayList = create_shadow_hardcoded_rectangle(xPos, yPos, zPos, shadowScale, shadowSolidity, shadowType);
             break;
     }
+
     return displayList;
 }
