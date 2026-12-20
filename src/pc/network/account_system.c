@@ -16,7 +16,7 @@ static struct BanRecord sBanRecords[MAX_BANNED_ACCOUNTS];
 static int sBanCount = 0;
 
 // Cambia esta URL cuando enciendas tu bot de Discord
-#define BOT_API_BASE_URL "http://TU_SERVIDOR_BOT:3000"
+#define BOT_API_BASE_URL "https://ex-coop-central-bot-2.onrender.com"
 
 static u32 fnv1a_hash(const char* str) {
     u32 hash = 2166136261u;
