@@ -129,7 +129,7 @@ void custom_characters_apply(int index) {
     }
 
     if (entry->hasIcon) {
-        entry->customIconTexture = dynos_texture_load_png(entry->iconPath);
+        entry->customIconTexture = NULL;
     } else {
         entry->customIconTexture = NULL;
     }
