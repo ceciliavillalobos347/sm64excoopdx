@@ -40,7 +40,7 @@
 
 #include "pc/pc_main.h"
 #include "pc/cliopts.h"
-#include "pc/lua/utils/smlua_lighting_engine_utils.h"
+#include "pc/lua/smlua.h"
 
 #include "pc/configfile.h"
 #include "pc/network/network.h"
