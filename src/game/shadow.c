@@ -942,6 +942,7 @@ Gfx *create_shadow_below_xyz(f32 xPos, f32 yPos, f32 zPos, s16 shadowScale, u8 s
             gMarioOnIceOrCarpet = 1;
         }
         sSurfaceTypeBelowShadow = pfloor->type;
+    }
     
     if (configFakeRtx) {
     f32 wave = sinf((f32)gGlobalTimer * 0.05f) * 3.0f;
