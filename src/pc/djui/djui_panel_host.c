@@ -1,5 +1,4 @@
 #include <ctype.h>
-#include "djui_language.h"
 #include "pc/network/lan_discovery.h"
 #include <stdio.h>
 #include "djui.h"
