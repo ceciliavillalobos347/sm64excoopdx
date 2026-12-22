@@ -71,9 +71,11 @@ void djui_panel_main_create(struct DjuiBase* caller) {
                 #ifdef COMPILE_TIME
                     get_version_with_build_date()
                 #else
-                    get_version()
-                #endif
-                char idBanner[96];
+        get_version()
+    );
+#endif
+
+    char idBanner[96];
     snprintf(idBanner, sizeof(idBanner), "Cuenta: %s %s", gLocalAccountId, gLocalIsAdmin ? "[ADMIN]" : "");
     struct DjuiText* idText = djui_text_create(&panel->base, idBanner);
     djui_base_set_size_type(&idText->base, DJUI_SVT_RELATIVE, DJUI_SVT_ABSOLUTE);
