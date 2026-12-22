@@ -412,7 +412,6 @@ static void djui_panel_player_name_active_palette(struct DjuiBase* caller) {
             gDjuiPaletteToggle = text;
         }
     }
-    }
 
 static void djui_panel_player_value_changed(UNUSED struct DjuiBase* caller) {
     djui_panel_player_edit_palette_update_palette_display();
