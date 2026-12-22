@@ -86,7 +86,7 @@ void djui_panel_main_create(struct DjuiBase* caller) {
     if (account_system_is_banned(gLocalNumericId)) {
         djui_panel_ban_screen_create(&panel->base);
     }
-            );
+            
             djui_base_set_size_type(&version->base, DJUI_SVT_RELATIVE, DJUI_SVT_ABSOLUTE);
             djui_base_set_size(&version->base, 1.0f, 1.0f);
             djui_base_set_color(&version->base, 50, 50, 50, 255);
