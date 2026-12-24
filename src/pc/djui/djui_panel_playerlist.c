@@ -222,3 +222,4 @@ void djui_panel_playerlist_create(UNUSED struct DjuiBase* caller) {
         djuiTextAct[i] = t5;
     }
 }
+}
