@@ -142,7 +142,19 @@ void djui_panel_playerlist_on_render_pre(UNUSED struct DjuiBase* base, UNUSED bo
     }
 }
 
-void djui_panel_playerlist_create(UNUSED struct DjuiBase* caller) {
+    struct DjuiThreePanel* panel = djui_panel_menu_create(DLANG(PLAYER_LIST, PLAYERS), false);
+    djui_three_panel_set_body_size(panel, bodyHeight);
+    gDjuiPlayerList = panel;
+    panel->base.on_render_pre = djui_panel_playerlist_on_render_pre;
+    djui_base_set_alignment(&panel->base, DJUI_HALIGN_CENTER, DJUI_VALIGN_CENTER);
+    djui_base_set_size_type(&panel->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
+    djui_base_set_size(&panel->base, 710, bodyHeight + (32 + 16) + 32 + 32);
+    djui_base_set_visible(&panel->base, false);
+    struct DjuiBase* body = djui_three_panel_get_body(panel);
+    djui_flow_layout_set_margin((struct DjuiFlowLayout*)body, 4);
+
+    for (u8 i = 0; i < MAX_PLAYERS; i++) {
+        void djui_panel_playerlist_create(UNUSED struct DjuiBase* caller) {
     f32 bodyHeight = (sPlayerListSize * 32) + (sPlayerListSize - 1) * 4;
 
     // delete old player list
@@ -162,18 +174,6 @@ void djui_panel_playerlist_create(UNUSED struct DjuiBase* caller) {
         djuiMuteSfxBtns[i] = btnSfx;
     }
 
-    struct DjuiThreePanel* panel = djui_panel_menu_create(DLANG(PLAYER_LIST, PLAYERS), false);
-    djui_three_panel_set_body_size(panel, bodyHeight);
-    gDjuiPlayerList = panel;
-    panel->base.on_render_pre = djui_panel_playerlist_on_render_pre;
-    djui_base_set_alignment(&panel->base, DJUI_HALIGN_CENTER, DJUI_VALIGN_CENTER);
-    djui_base_set_size_type(&panel->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
-    djui_base_set_size(&panel->base, 710, bodyHeight + (32 + 16) + 32 + 32);
-    djui_base_set_visible(&panel->base, false);
-    struct DjuiBase* body = djui_three_panel_get_body(panel);
-    djui_flow_layout_set_margin((struct DjuiFlowLayout*)body, 4);
-
-    for (u8 i = 0; i < MAX_PLAYERS; i++) {
         struct DjuiFlowLayout* row = djui_flow_layout_create(body);
         djui_base_set_size_type(&row->base, DJUI_SVT_RELATIVE, DJUI_SVT_ABSOLUTE);
         djui_base_set_size(&row->base, 1.0f, 32.0f);
