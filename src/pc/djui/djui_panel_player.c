@@ -413,24 +413,6 @@ static void djui_panel_player_name_active_palette(struct DjuiBase* caller) {
         }
     }
 }
-static void djui_panel_player_value_changed(UNUSED struct DjuiBase* caller) {
-    djui_panel_player_edit_palette_update_palette_display();
-
-    custom_characters_apply(gSelectedCustomCharacterIndex);
-
-    if (gNetworkPlayers[0].overrideModelIndex == gNetworkPlayers[0].modelIndex) {
-        gNetworkPlayers[0].overrideModelIndex = configPlayerModel;
-    }
-    gNetworkPlayers[0].modelIndex = configPlayerModel;
-    network_player_update_model(0);
-
-    if (gNetworkType != NT_NONE) {
-        network_send_player_settings();
-    }
-}
-
-    djui_panel_add(caller, panel, NULL);
-}
 
 
 
