@@ -163,18 +163,6 @@ void djui_panel_playerlist_create(UNUSED struct DjuiBase* caller) {
     if (gDjuiPlayerList != NULL) {
         djui_base_destroy(&gDjuiPlayerList->base);
         gDjuiPlayerList = NULL;
-                struct DjuiButton* btnVoice = djui_button_create(&row->base, "Voz:ON", DJUI_BUTTON_STYLE_NORMAL, playerlist_on_mute_voice_click);
-        djui_base_set_size_type(&btnVoice->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
-        djui_base_set_size(&btnVoice->base, 78, 30);
-        btnVoice->base.tag = i;
-        djuiMuteVoiceBtns[i] = btnVoice;
-
-        struct DjuiButton* btnSfx = djui_button_create(&row->base, "SFX:ON", DJUI_BUTTON_STYLE_NORMAL, playerlist_on_mute_sfx_click);
-        djui_base_set_size_type(&btnSfx->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
-        djui_base_set_size(&btnSfx->base, 78, 30);
-        btnSfx->base.tag = i;
-        djuiMuteSfxBtns[i] = btnSfx;
-    }
 
         struct DjuiFlowLayout* row = djui_flow_layout_create(body);
         djui_base_set_size_type(&row->base, DJUI_SVT_RELATIVE, DJUI_SVT_ABSOLUTE);
@@ -212,6 +200,17 @@ void djui_panel_playerlist_create(UNUSED struct DjuiBase* caller) {
         djui_base_set_size_type(&t4->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
         djui_base_set_size(&t4->base, 300 - 100, 32.0f);
         djui_base_set_color(&t4->base, t, t, t, 255);
+                struct DjuiButton* btnVoice = djui_button_create(&row->base, "Voz:ON", DJUI_BUTTON_STYLE_NORMAL, playerlist_on_mute_voice_click);
+        djui_base_set_size_type(&btnVoice->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
+        djui_base_set_size(&btnVoice->base, 78, 30);
+        btnVoice->base.tag = i;
+        djuiMuteVoiceBtns[i] = btnVoice;
+
+        struct DjuiButton* btnSfx = djui_button_create(&row->base, "SFX:ON", DJUI_BUTTON_STYLE_NORMAL, playerlist_on_mute_sfx_click);
+        djui_base_set_size_type(&btnSfx->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
+        djui_base_set_size(&btnSfx->base, 78, 30);
+        btnSfx->base.tag = i;
+        djuiMuteSfxBtns[i] = btnSfx;
         djui_text_set_alignment(t4, DJUI_HALIGN_RIGHT, DJUI_VALIGN_TOP);
         djuiTextLocations[i] = t4;
 
