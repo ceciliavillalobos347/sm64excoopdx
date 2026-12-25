@@ -56,6 +56,9 @@
 
 #include "engine/level_script.h"
 
+#include "game/custom_characters.h"
+void le_set_ambient_color(u8 r, u8 g, u8 b);
+void le_add_light(f32 x, f32 y, f32 z, u8 r, u8 g, u8 b, f32 radius, f32 intensity);
 #define MENU_LEVEL_MIN 0
 #define MENU_LEVEL_MAX 17
 
