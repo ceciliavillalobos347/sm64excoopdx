@@ -11,9 +11,12 @@ def assetNames = ["lang", "mods", "dynos", "palettes"]
 
 android {
     compileSdkVersion 33
+    aaptOptions {
+        cruncherEnabled = false
+    }
     defaultConfig {
         if (buildAsApplication) {
-            applicationId "com.maniscat2.sm64coopdx"
+            applicationId "com.jhosephyjhoan.sm64excoopdeluxe"
         }
         multiDexEnabled false
         minSdkVersion 24
@@ -64,7 +67,7 @@ android {
         }
     }
     preBuild.dependsOn copyGameAssets
-    namespace 'com.maniscat2.sm64coopdx'
+    namespace 'com.jhosephyjhoan.sm64excoopdeluxe'
     lint {
         abortOnError false
     }
@@ -84,7 +87,7 @@ android {
             variant.outputs.each { output ->
                 def outputFile = output.outputFile
                 if (outputFile != null && outputFile.name.endsWith(".aar")) {
-                    def fileName = "com.maniscat2.sm64coopdx.aar";
+                    def fileName = "com.jhosephyjhoan.sm64excoopdeluxe.aar";
                     output.outputFile = new File(outputFile.parent, fileName);
                 }
             }
