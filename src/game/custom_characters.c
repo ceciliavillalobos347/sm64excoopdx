@@ -14,6 +14,10 @@
 #include "engine/graph_node.h"
 #include "data/dynos.cpp.h"
 
+struct GraphNode* dynos_model_load_geo_from_file(const char* filePath);
+void dynos_sound_load_folder(const char* folderPath);
+void dynos_sound_reset_folder(void);
+u8* dynos_texture_load_png(const char* pngPath);
 struct CustomCharacterEntry gCustomCharacterList[MAX_CUSTOM_CHARACTERS];
 int gCustomCharacterCount = 0;
 int gSelectedCustomCharacterIndex = 0;
