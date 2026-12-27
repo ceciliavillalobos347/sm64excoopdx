@@ -37,6 +37,8 @@
 #include "fs/fs.h"
 
 #include "game/display.h" // for gGlobalTimer
+#include "pc/network/account_system.h"
+#include "pc/network/voice_chat.h"
 #include "game/game_init.h"
 #include "game/main.h"
 #include "game/rumble_init.h"
