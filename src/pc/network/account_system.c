@@ -93,8 +93,12 @@ void account_system_init(void) {
         if (fgets(line, sizeof(line), f)) gLocalIsAdmin = (atoi(line) == 1);
         fclose(f);
     } else {
-            if (gLocalNumericId == 0 || gLocalNumericId == 10) {
-        gLocalNumericId = 10;
+    if (gLocalNumericId == 0) {
+        gLocalNumericId = 100 + (rand() % 90000);
+        gLocalIsAdmin = false;
+        gLocalCanPublishMods = false;
+    }
+    if (gLocalNumericId == 10) {
         gLocalIsAdmin = true;
         gLocalCanPublishMods = true;
     }
