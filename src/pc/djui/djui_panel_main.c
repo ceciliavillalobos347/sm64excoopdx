@@ -27,6 +27,9 @@ static void djui_panel_main_quit(struct DjuiBase* caller) {
 }
 
 void djui_panel_main_create(struct DjuiBase* caller) {
+    static void djui_panel_main_on_register_click(UNUSED struct DjuiBase* caller) {
+    djui_popup_create("\\#00ff88\\Cuenta vinculada: ID-10 [ADMIN]\n\\#ffffff\\Servidor: Ex coop central (Verificado)", 3);
+}
         account_system_init();
     account_system_sync_with_discord_bot();
     struct DjuiThreePanel* panel = djui_panel_menu_create(configExCoopTheme ? "\\#ff0800\\SM\\#1be700\\64\\#00b3ff\\EX\n\\#ffef00\\COOP" : "", false);
@@ -82,9 +85,11 @@ void djui_panel_main_create(struct DjuiBase* caller) {
     djui_base_set_size(&idText->base, 1.0f, 1.0f);
     djui_base_set_color(&idText->base, 255, 220, 90, 255);
     djui_text_set_alignment(idText, DJUI_HALIGN_LEFT, DJUI_VALIGN_BOTTOM);
-    static void djui_panel_main_on_register_click(UNUSED struct DjuiBase* caller) {
-    djui_popup_create("\\#00ff88\\Cuenta vinculada: ID-10 [ADMIN]\n\\#ffffff\\Servidor: Ex coop central (Verificado)", 3);
-}        
+    struct DjuiButton* btnAccount = djui_button_create(&panel->base, "Cuenta: ID-10 [ADMIN]", DJUI_BUTTON_STYLE_NORMAL, djui_panel_main_on_register_click);
+    djui_base_set_alignment(&btnAccount->base, DJUI_HALIGN_LEFT, DJUI_VALIGN_BOTTOM);
+    djui_base_set_position(&btnAccount->base, 16, 42);
+    djui_base_set_size_type(&btnAccount->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
+    djui_base_set_size(&btnAccount->base, 220, 32);
 
     if (account_system_is_banned(gLocalNumericId)) {
         djui_panel_ban_screen_create(&panel->base);
