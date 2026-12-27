@@ -13,7 +13,7 @@
 
 static struct DjuiInputbox* sInputboxPass = NULL;
 static struct DjuiBase* sRoomListBody = NULL;
-static char sCurrentSearchPass[ROOM_PASS_LEN + 1] = "1234";
+static char sCurrentSearchPass[ROOM_PASS_LEN + 1] = "";
 static struct LanRoomEntry sVisibleRooms[MAX_LAN_ROOMS];
 static int sVisibleRoomCount = 0;
 
