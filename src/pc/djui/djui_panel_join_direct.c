@@ -38,24 +38,21 @@ static void djui_panel_join_direct_refresh_list(void) {
     // Limpiar botones anteriores de la lista
     djui_base_destroy_children(sRoomListBody);
 
-    sVisibleRoomCount = lan_discovery_get_matching_rooms(sCurrentSearchPass, sVisibleRooms, MAX_LAN_ROOMS);
-
-    if (strlen(sCurrentSearchPass) < ROOM_PASS_LEN) {
-        struct DjuiText* info = djui_text_create(sRoomListBody, "Escribe 4 caracteres de contrasena...");
-        djui_base_set_size_type(&info->base, DJUI_SVT_RELATIVE, DJUI_SVT_ABSOLUTE);
-        djui_base_set_size(&info->base, 1.0f, 32.0f);
-        djui_base_set_color(&info->base, 200, 200, 200, 255);
-        return;
-    }
+     sVisibleRoomCount = lan_discovery_get_matching_rooms(sCurrentSearchPass, sVisibleRooms, MAX_LAN_ROOMS);
 
     if (sVisibleRoomCount == 0) {
         char msg[128];
-        snprintf(msg, sizeof(msg), "Buscando salas sin internet con clave [%s]...", sCurrentSearchPass);
+        if (strlen(sCurrentSearchPass) > 0) {
+            snprintf(msg, sizeof(msg), "Buscando salas con clave [%s]...", sCurrentSearchPass);
+        } else {
+            snprintf(msg, sizeof(msg), "Buscando salas activas (LAN / Directo)...");
+        }
         struct DjuiText* info = djui_text_create(sRoomListBody, msg);
         djui_base_set_size_type(&info->base, DJUI_SVT_RELATIVE, DJUI_SVT_ABSOLUTE);
         djui_base_set_size(&info->base, 1.0f, 32.0f);
         djui_base_set_color(&info->base, 255, 220, 120, 255);
         return;
+    }
     }
 
     for (int i = 0; i < sVisibleRoomCount; i++) {
