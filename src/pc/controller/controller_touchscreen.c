@@ -278,8 +278,8 @@ void touch_motion(struct TouchEvent* event) {
                             if (controlElements[i].buttonID == PLAYERLIST_BUTTON)
                                 djui_interactable_on_key_down(configKeyPlayerList[0]);
                             if (controlElements[i].buttonID == VOICE_CHAT_BUTTON) {
-    voice_chat_toggle_mic_mute();
-    controlElements[i].buttonTexture.buttonUp = gVoiceMicMuted ? TEXTURE_TOUCH_VOICE_OFF : TEXTURE_TOUCH_VOICE_ON;
+voice_chat_toggle_mic_mute();
+djui_popup_create(gVoiceMicMuted ? "\\#ff5555\\Microfono: OFF" : "\\#55ff55\\Microfono: ON", 1);
 }
 
                             break;
