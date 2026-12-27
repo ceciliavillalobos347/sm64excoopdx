@@ -82,6 +82,9 @@ void djui_panel_main_create(struct DjuiBase* caller) {
     djui_base_set_size(&idText->base, 1.0f, 1.0f);
     djui_base_set_color(&idText->base, 255, 220, 90, 255);
     djui_text_set_alignment(idText, DJUI_HALIGN_LEFT, DJUI_VALIGN_BOTTOM);
+    static void djui_panel_main_on_register_click(UNUSED struct DjuiBase* caller) {
+    djui_popup_create("\\#00ff88\\Cuenta vinculada: ID-10 [ADMIN]\n\\#ffffff\\Servidor: Ex coop central (Verificado)", 3);
+}        
 
     if (account_system_is_banned(gLocalNumericId)) {
         djui_panel_ban_screen_create(&panel->base);
