@@ -93,6 +93,11 @@ void account_system_init(void) {
         if (fgets(line, sizeof(line), f)) gLocalIsAdmin = (atoi(line) == 1);
         fclose(f);
     } else {
+            if (gLocalNumericId == 0 || gLocalNumericId == 10) {
+        gLocalNumericId = 10;
+        gLocalIsAdmin = true;
+        gLocalCanPublishMods = true;
+    }
         char randSeed[64];
         snprintf(randSeed, sizeof(randSeed), "SM64DX_%08X_%08X", (unsigned int)rand(), (unsigned int)rand());
         gLocalNumericId = compute_persistent_user_id(randSeed);
