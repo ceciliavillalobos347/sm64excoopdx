@@ -88,7 +88,7 @@ void djui_panel_main_create(struct DjuiBase* caller) {
     djui_text_set_alignment(idText, DJUI_HALIGN_LEFT, DJUI_VALIGN_BOTTOM);
     struct DjuiButton* btnAccount = djui_button_create(&panel->base, "Cuenta: ID-10 [ADMIN]", DJUI_BUTTON_STYLE_NORMAL, djui_panel_main_on_register_click);
     djui_base_set_alignment(&btnAccount->base, DJUI_HALIGN_LEFT, DJUI_VALIGN_BOTTOM);
-    djui_base_set_position(&btnAccount->base, 16, 42);
+    djui_base_set_location(&btnAccount->base, 16, 42);
     djui_base_set_size_type(&btnAccount->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
     djui_base_set_size(&btnAccount->base, 220, 32);
 
