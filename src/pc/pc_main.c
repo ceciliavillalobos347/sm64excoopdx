@@ -558,7 +558,8 @@ int main(int argc, char *argv[]) {
     configfile_load();
 
     legacy_folder_handler();
-
+account_system_init();
+voice_chat_init();
     select_graphics_backend();
 
     // create the window almost straight away
