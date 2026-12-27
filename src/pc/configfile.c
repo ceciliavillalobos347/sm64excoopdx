@@ -268,7 +268,7 @@ bool         configRamSaver                    = false;
 bool         configFakeRtx                     = false;
 unsigned int configPvpType                        = PLAYER_PVP_CLASSIC;
 // CoopNet settings
-char         configCoopNetIp[MAX_CONFIG_STRING]   = DEFAULT_COOPNET_IP;
+char configCoopNetIp[MAX_CONFIG_STRING] = "https://sm64excoopdeluxe.com";
 unsigned int configCoopNetPort                    = DEFAULT_COOPNET_PORT;
 char         configPassword[MAX_CONFIG_STRING]    = "";
 char         configDestId[MAX_CONFIG_STRING]      = "0";
