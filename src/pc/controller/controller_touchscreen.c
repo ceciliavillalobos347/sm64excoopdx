@@ -9,6 +9,7 @@
 
 #ifdef TOUCH_CONTROLS
 #include "pc/network/voice_chat.h"
+#include "pc/djui/djui_popup.h"
 #include <ultra64.h>
 #include <PR/ultratypes.h>
 #include <PR/gbi.h>
