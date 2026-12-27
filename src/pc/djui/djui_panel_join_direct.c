@@ -53,7 +53,6 @@ static void djui_panel_join_direct_refresh_list(void) {
         djui_base_set_color(&info->base, 255, 220, 120, 255);
         return;
     }
-    }
 
     for (int i = 0; i < sVisibleRoomCount; i++) {
         char btnLabel[128];
