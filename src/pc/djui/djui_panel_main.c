@@ -25,11 +25,12 @@ static void djui_panel_main_quit(struct DjuiBase* caller) {
                               DLANG(MAIN, QUIT_CONFIRM),
                               djui_panel_main_quit_yes);
 }
-
-void djui_panel_main_create(struct DjuiBase* caller) {
     static void djui_panel_main_on_register_click(UNUSED struct DjuiBase* caller) {
     djui_popup_create("\\#00ff88\\Cuenta vinculada: ID-10 [ADMIN]\n\\#ffffff\\Servidor: Ex coop central (Verificado)", 3);
 }
+
+void djui_panel_main_create(struct DjuiBase* caller) {
+
         account_system_init();
     account_system_sync_with_discord_bot();
     struct DjuiThreePanel* panel = djui_panel_menu_create(configExCoopTheme ? "\\#ff0800\\SM\\#1be700\\64\\#00b3ff\\EX\n\\#ffef00\\COOP" : "", false);
