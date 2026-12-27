@@ -308,16 +308,10 @@ const char *get_gamedir(void) {
     const char *basedir_unprivileged = SDL_AndroidGetExternalStoragePath();
     const char *basedir_privileged = SDL_AndroidGetTopExternalStoragePath();
 
-    snprintf(gamedir_unprivileged, sizeof(gamedir_unprivileged), 
-             "%s", basedir_unprivileged);
-    snprintf(gamedir_privileged, sizeof(gamedir_privileged), 
-             "%s/%s", basedir_privileged, ANDROID_APPNAME);
+snprintf(gamedir_unprivileged, sizeof(gamedir_unprivileged),
+    "%s", basedir_unprivileged);
+return gamedir_unprivileged;
 
-    //Android 10 and below
-    privileged_write = SDL_AndroidRequestPermission("android.permission.WRITE_EXTERNAL_STORAGE");
-    //Android 11 and up
-    privileged_manage = SDL_AndroidRequestPermission("android.permission.MANAGE_EXTERNAL_STORAGE");
-    return (privileged_write || privileged_manage) ? gamedir_privileged : gamedir_unprivileged;
 }
 
 static bool sFilePickerActive = false;
