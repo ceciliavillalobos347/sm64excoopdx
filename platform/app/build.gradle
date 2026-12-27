@@ -21,8 +21,8 @@ android {
         multiDexEnabled false
         minSdkVersion 24
         targetSdkVersion 33
-        versionCode 42
-        versionName "1.5.1"
+        versionCode 111
+        versionName "1.1.1"
         ndk {
             moduleName = "app"
             ldLibs "log"
