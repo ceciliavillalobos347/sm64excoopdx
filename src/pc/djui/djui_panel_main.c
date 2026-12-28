@@ -79,13 +79,16 @@ void djui_panel_main_create(struct DjuiBase* caller) {
     );
 #endif
 
-    char idBanner[96];
-    snprintf(idBanner, sizeof(idBanner), "Cuenta: %s %s", gLocalAccountId, gLocalIsAdmin ? "[ADMIN]" : "");
-    struct DjuiText* idText = djui_text_create(&panel->base, idBanner);
-    djui_base_set_size_type(&idText->base, DJUI_SVT_RELATIVE, DJUI_SVT_ABSOLUTE);
-    djui_base_set_size(&idText->base, 1.0f, 1.0f);
-    djui_base_set_color(&idText->base, 255, 220, 90, 255);
-    djui_text_set_alignment(idText, DJUI_HALIGN_LEFT, DJUI_VALIGN_BOTTOM);
+char idBanner[96];
+snprintf(idBanner, sizeof(idBanner), "Cuenta: %s%s",
+         gLocalAccountId[0] != '\0' ? gLocalAccountId : "ID-0",
+         gLocalIsAdmin ? " [ADMIN]" : "");
+
+    struct DjuiButton* btnAccount = djui_button_create(&panel->base, idBanner, DJUI_BUTTON_STYLE_NORMAL, djui_panel_main_on_register_click);
+    djui_base_set_alignment(&btnAccount->base, DJUI_HALIGN_LEFT, DJUI_VALIGN_BOTTOM);
+    djui_base_set_location(&btnAccount->base, 16, 42);
+    djui_base_set_size_type(&btnAccount->base, DJUI_SVT_ABSOLUTE, DJUI_SVT_ABSOLUTE);
+    djui_base_set_size(&btnAccount->base, 220, 32);
     struct DjuiButton* btnAccount = djui_button_create(&panel->base, "Cuenta: ID-10 [ADMIN]", DJUI_BUTTON_STYLE_NORMAL, djui_panel_main_on_register_click);
     djui_base_set_alignment(&btnAccount->base, DJUI_HALIGN_LEFT, DJUI_VALIGN_BOTTOM);
     djui_base_set_location(&btnAccount->base, 16, 42);
