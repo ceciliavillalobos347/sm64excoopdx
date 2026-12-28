@@ -285,12 +285,6 @@ void touch_motion(struct TouchEvent* event) {
                                 djui_interactable_on_key_down(configKeyChat[0]);
                             if (controlElements[i].buttonID == PLAYERLIST_BUTTON)
                                 djui_interactable_on_key_down(configKeyPlayerList[0]);
-                            if (controlElements[i].buttonID == VOICE_CHAT_BUTTON) {
-voice_chat_toggle_mic_mute();
-djui_popup_create(gVoiceMicMuted ? "\\#ff5555\\Voz: OFF" : "\\#55ff55\\Voz: ON", 1);
-return;
-
-}
 
                             break;
                     }
@@ -384,13 +378,19 @@ void render_touch_controls(void) {
                 break;
             case Mouse:
                 break;
-            case Button:
-                if (!controlElements[i].touchID || gInTouchConfig || gDjuiPanelPauseCreated) {
-                    render_texture(touch_textures[controlElements[i].buttonTexture.buttonUp], pos.x, pos.y, 16, 16, 1 + size, color.r, color.g, color.b, color.a);
-                } else {
-                    render_texture(touch_textures[controlElements[i].buttonTexture.buttonDown], pos.x, pos.y, 16, 16, 1 + size, color.r, color.g, color.b, color.a);
-                }
-                break;
+     case Button:
+         if (controlElements[i].buttonID == VOICE_CHAT_BUTTON) {
+             const Texture* voiceTex = (!gVoiceMicMuted)
+                 ? touch_textures[controlElements[i].buttonTexture.buttonDown]
+                 : touch_textures[controlElements[i].buttonTexture.buttonUp];
+             render_texture(voiceTex, pos.x, pos.y, 16, 16, 1 + size, color.r, color.g, color.b, color.a);
+         } else if (!controlElements[i].touchID || gInTouchConfig || gDjuiPanelPauseCreated) {
+             render_texture(touch_textures[controlElements[i].buttonTexture.buttonUp], pos.x, pos.y, 16, 16, 1 + size, color.r, color.g, color.b, color.a);
+         } else {
+             render_texture(touch_textures[controlElements[i].buttonTexture.buttonDown], pos.x, pos.y, 16, 16, 1 + size, color.r, color.g, color.b, color.a);
+         }
+         break;
+
         }
     }
 }
