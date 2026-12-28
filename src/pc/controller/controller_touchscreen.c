@@ -188,16 +188,23 @@ void touch_down(struct TouchEvent* event) {
                 case Mouse:
                     controlElements[i].touchID = event->touchID;
                     break;
-                case Button:
-                    controlElements[i].touchID = event->touchID;
-                    gSelectedTouchElement = i;
-                    // messy
-                    if (controlElements[i].buttonID == CHAT_BUTTON && !gInTouchConfig)
-                        djui_interactable_on_key_down(configKeyChat[0]);
-                    if (controlElements[i].buttonID == PLAYERLIST_BUTTON && !gInTouchConfig)
-                        djui_interactable_on_key_down(configKeyPlayerList[0]);
-                    break;
-            }
+     case Button:
+         if (controlElements[TOUCH_MOUSE].touchID == event->touchID) {
+             controlElements[TOUCH_MOUSE].touchID = 0;
+         }
+         controlElements[i].touchID = event->touchID;
+         gSelectedTouchElement = i;
+         // messy
+         if (controlElements[i].buttonID == CHAT_BUTTON && !gInTouchConfig)
+             djui_interactable_on_key_down(configKeyChat[0]);
+         if (controlElements[i].buttonID == PLAYERLIST_BUTTON && !gInTouchConfig)
+             djui_interactable_on_key_down(configKeyPlayerList[0]);
+         if (controlElements[i].buttonID == VOICE_CHAT_BUTTON && !gInTouchConfig) {
+             voice_chat_toggle_mic_mute();
+             djui_popup_create(gVoiceMicMuted ? "\\#ff5555\\Voz: OFF" : "\\#55ff55\\Voz: ON", 1);
+         }
+         break;
+
         }
     }
 }
